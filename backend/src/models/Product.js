@@ -143,6 +143,19 @@ const productSchema = new mongoose.Schema(
     metaLastSyncedAt: {
       type: Date,
     },
+    metaSyncError: {
+      type: String,
+      trim: true,
+    },
+    productUrl: {
+      type: String,
+      trim: true,
+    },
+    condition: {
+      type: String,
+      enum: ['new', 'refurbished', 'used'],
+      default: 'new',
+    },
   },
   { timestamps: true }
 );

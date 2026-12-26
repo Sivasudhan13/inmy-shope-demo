@@ -15,6 +15,8 @@ import { notFoundHandler, errorHandler } from './middleware/error.middleware.js'
 import healthRoutes from './routes/health.routes.js';
 import authRoutes from './routes/auth.routes.js';
 import businessRoutes from './routes/business.routes.js';
+import productRoutes from './routes/product.routes.js';
+import metaCatalogRoutes from './routes/metaCatalog.routes.js';
 import whatsappWebhookRoutes from './webhooks/whatsapp.webhook.js';
 
 const app = express();
@@ -67,6 +69,8 @@ app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/businesses', businessRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/meta-catalog', metaCatalogRoutes);
 app.use('/api/webhooks/whatsapp', whatsappWebhookRoutes);
 
 // 404 & Error Handlers
