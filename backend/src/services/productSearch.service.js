@@ -53,7 +53,10 @@ const STOP_WORDS = new Set([
 export const isGreetingMessage = (rawText) => {
   if (!rawText || typeof rawText !== 'string') return false;
   const cleaned = rawText.toLowerCase().trim().replace(/[^a-z0-9\s]/g, '');
-  return GREETING_WORDS.has(cleaned);
+  if (GREETING_WORDS.has(cleaned)) return true;
+  if (/^(hi|hello|hey)\b/.test(cleaned) && cleaned.includes('learning more')) return true;
+  if (/^(hi|hello|hey)\s+(there|team|shop|store)$/.test(cleaned)) return true;
+  return false;
 };
 
 export const extractSearchKeyword = (rawText) => {
