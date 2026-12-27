@@ -182,6 +182,26 @@ export const handleIncomingWhatsAppMessage = async ({
       limit: 10,
     });
 
+    // Track searched keyword & matched brands/categories on the Customer profile for marketing
+    const matchedBrands = [
+      ...new Set(
+        searchResult.products
+          .map((p) => p.brand)
+          .filter((b) => Boolean(b && b.trim()))
+      ),
+    ];
+    await Customer.updateOne(
+      { _id: customer._id },
+      {
+        $addToSet: {
+          searchedKeywords: searchResult.keyword.toLowerCase(),
+          ...(matchedBrands.length > 0
+            ? { interestedCategories: { $each: matchedBrands } }
+            : {}),
+        },
+      }
+    );
+
     if (searchResult.products.length === 0) {
       const noMatchText = `Sorry, we couldn't find any products matching *"${incomingText}"* right now.\n\nTry searching with a simpler keyword like *oil*, *rice*, *soap*, or *shampoo*.`;
       replyResult = await sendWhatsAppTextMessage({

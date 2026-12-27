@@ -16,6 +16,7 @@ import healthRoutes from './routes/health.routes.js';
 import authRoutes from './routes/auth.routes.js';
 import businessRoutes from './routes/business.routes.js';
 import productRoutes from './routes/product.routes.js';
+import customerRoutes from './routes/customer.routes.js';
 import metaCatalogRoutes from './routes/metaCatalog.routes.js';
 import whatsappWebhookRoutes from './webhooks/whatsapp.webhook.js';
 
@@ -77,6 +78,7 @@ app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/businesses', businessRoutes);
 app.use('/api/products', productRoutes);
+app.use('/api/customers', customerRoutes);
 app.use('/api/meta-catalog', metaCatalogRoutes);
 app.use('/api/webhooks/whatsapp', whatsappWebhookRoutes);
 

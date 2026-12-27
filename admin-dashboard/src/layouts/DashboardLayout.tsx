@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import {
   LayoutDashboard,
   Package,
+  Users,
   LogOut,
   ShoppingBag,
   Menu,
@@ -14,6 +15,7 @@ import { useAuth } from '../context/AuthContext';
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/products', label: 'Products & Catalog', icon: Package, end: false },
+  { to: '/customers', label: 'Customers & Offers', icon: Users, end: false },
 ];
 
 export const DashboardLayout: React.FC = () => {

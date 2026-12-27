@@ -9,6 +9,7 @@ import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { DashboardPlaceholderPage } from './pages/DashboardPlaceholderPage';
 import { ProductsPage } from './pages/ProductsPage';
+import { CustomersPage } from './pages/CustomersPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -33,6 +34,7 @@ export const App: React.FC = () => {
               <Route element={<DashboardLayout />}>
                 <Route path="/" element={<DashboardPlaceholderPage />} />
                 <Route path="/products" element={<ProductsPage />} />
+                <Route path="/customers" element={<CustomersPage />} />
               </Route>
             </Route>
 

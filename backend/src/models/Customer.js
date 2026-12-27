@@ -69,6 +69,26 @@ const customerSchema = new mongoose.Schema(
     lastOrderDate: {
       type: Date,
     },
+    lastInvoiceNumber: {
+      type: String,
+      trim: true,
+    },
+    lastInvoiceAmount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    lastInvoiceDate: {
+      type: Date,
+    },
+    searchedKeywords: {
+      type: [String],
+      default: [],
+    },
+    interestedCategories: {
+      type: [String],
+      default: [],
+    },
     notes: {
       type: String,
       trim: true,
