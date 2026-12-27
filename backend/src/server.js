@@ -46,7 +46,9 @@ app.use(helmet());
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || env.corsOrigins.includes(origin)) {
+      const isVercelPreview =
+        origin && /^https:\/\/inmy-shope-demo[a-z0-9-]*\.vercel\.app$/i.test(origin);
+      if (!origin || env.corsOrigins.includes(origin) || isVercelPreview) {
         return callback(null, true);
       }
       return callback(new Error(`CORS blocked origin: ${origin}`));
