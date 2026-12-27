@@ -24,6 +24,7 @@ export interface ChatMessageRecord {
   senderType: 'customer' | 'bot' | 'agent';
   content: { text?: string };
   status: string;
+  errorDetails?: string;
   createdAt: string;
 }
 

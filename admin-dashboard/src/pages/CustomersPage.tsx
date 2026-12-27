@@ -56,6 +56,7 @@ export const CustomersPage: React.FC = () => {
         search: search || undefined,
         segment: segment === 'all' ? undefined : segment,
       }),
+    refetchInterval: 10000,
   });
 
   const { data: products = [] } = useQuery({
@@ -67,6 +68,7 @@ export const CustomersPage: React.FC = () => {
     queryKey: ['customer-detail', selectedCustomerId],
     queryFn: () => customerService.getDetails(selectedCustomerId!),
     enabled: Boolean(selectedCustomerId),
+    refetchInterval: selectedCustomerId ? 4000 : false,
   });
 
   const sendOfferMutation = useMutation({
@@ -620,12 +622,17 @@ export const CustomersPage: React.FC = () => {
                           }`}
                         >
                           <p className="whitespace-pre-wrap">{msg.content?.text || '—'}</p>
+                          {msg.status === 'failed' && msg.errorDetails && (
+                            <p className="text-[10px] text-red-300 mt-1 border-t border-neutral-700 pt-1">
+                              Meta Error: {msg.errorDetails}
+                            </p>
+                          )}
                           <span
                             className={`text-[10px] mt-1 ${
                               msg.direction === 'inbound' ? 'text-neutral-400' : 'text-neutral-300'
                             }`}
                           >
-                            {msg.senderType} &middot; {new Date(msg.createdAt).toLocaleString()}
+                            {msg.senderType} &middot; {msg.status} &middot; {new Date(msg.createdAt).toLocaleString()}
                           </span>
                         </div>
                       ))
